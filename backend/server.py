@@ -509,10 +509,63 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError,TypeError,KeyError,FileNotFoundError,json.JSONDecodeError) as exc:self.send_data({'error':str(exc)[:1200]},status=422)
         except Exception as exc:self.send_data({'error':type(exc).__name__+': '+str(exc)[:1200]},status=500)
 
+def same_workbench(port, data):
+    from http.client import HTTPConnection, HTTPException
+
+    connection = HTTPConnection('127.0.0.1', port, timeout=2)
+    try:
+        connection.request('GET', '/api/health')
+        response = connection.getresponse()
+        if response.status != 200:
+            return False
+        health = json.loads(response.read(16384))
+        return (isinstance(health, dict) and health.get('application') == 'EvoVisionStudio'
+                and health.get('ok') is True and Path(health['root']) == ROOT
+                and Path(health['dataRoot']) == data.resolve())
+    except (OSError, HTTPException, ValueError, KeyError, TypeError):
+        return False
+    finally:
+        connection.close()
+
+
+def open_workbench(port):
+    import webbrowser
+
+    url = f'http://127.0.0.1:{port}/'
+    print(f'EvoVision Studio: {url}', flush=True)
+    try:
+        webbrowser.open(url)
+    except (OSError, webbrowser.Error):
+        pass  # The printed URL also works when no default browser is configured.
+
+
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--port',type=int,default=8766);parser.add_argument('--data',type=Path,default=DATA);args=parser.parse_args()
-    service=ThreadingHTTPServer(('127.0.0.1',args.port),Handler);service.daemon_threads=True;service.store=Store(args.data)
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--port', type=int, default=8766)
+    parser.add_argument('--data', type=Path, default=DATA)
+    parser.add_argument('--open-browser', action='store_true', help='Open the local workbench in the default browser.')
+    args = parser.parse_args()
+    address = ('127.0.0.1', args.port)
+    service = ThreadingHTTPServer(address, Handler, bind_and_activate=False)
+    try:
+        # Windows SO_REUSEADDR can let two listeners bind the same port.
+        if os.name == 'nt':
+            service.allow_reuse_address = False
+        service.server_bind()
+        service.server_activate()
+    except OSError as exc:
+        service.server_close()
+        if not args.open_browser:
+            raise
+        if same_workbench(args.port, args.data):
+            open_workbench(args.port)
+            return
+        sys.exit(f'无法监听 127.0.0.1:{args.port}。请检查该端口是否已被其他程序占用。\n{exc}')
+    service.daemon_threads = True
+    service.store = Store(args.data)
     print(json.dumps({'ready':True,'url':f'http://127.0.0.1:{service.server_port}/','data':str(service.store.root)},ensure_ascii=False),flush=True)
+    if args.open_browser:
+        open_workbench(service.server_port)
     try:service.serve_forever(poll_interval=.2)
     except KeyboardInterrupt:pass
     finally:service.store.close();service.server_close()
