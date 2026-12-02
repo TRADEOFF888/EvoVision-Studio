@@ -1,8 +1,81 @@
 # EvoVision Studio
 
-EvoVision Studio 是一款面向 Windows x64 的图像工作台，支持照片色彩分析、RGB 曲线调色，以及 Re-Click 镜头和胶片效果处理。
+EvoVision Studio 是一款在 Windows x64 本地运行的图像工作台。你可以导入照片、查看直方图并用 RGB 曲线调色，也可以配置 Re-Click 镜头和胶片引擎，模拟景深与胶片成像。
 
-本仓库的源码来自 `0.1.0-Preview.2.6.6` 完整离线安装包内的 `payload/studio-files.zip`。目录保留了前端、后端和引擎之间使用的相对路径。
+**[首个源码预发布版 · 0.1.0-Preview.2.6.6](https://github.com/TRADEOFF888/EvoVision-Studio/releases/tag/0.1.0-Preview.2.6.6)** · 发布页提供源码压缩包、版本变化和离线版依赖版本。模型权重、预构建运行时和 Windows 安装程序需另行准备。
+
+## 主要功能
+
+- **导入与调色**：读取 PNG、JPEG、TIFF、WebP、BMP、RGB OpenEXR 和 Radiance HDR。工作台以 32 位浮点线性 sRGB 处理像素，支持查看 RGB 直方图、调整总曲线和单通道曲线。
+- **Re-Click 镜头**：按点或区域对焦，调整焦距和光圈。2.6.6 会分阶段显示照片深度、近景、远景和虚化强度，切换镜头时会提示能否复用已有结果。
+- **胶片模拟**：选择胶片和相纸，模拟曝光、显影、印片和扫描，并可调整颗粒与光晕。
+- **导出**：需要继续处理线性图像时，可导出 32 位浮点 TIFF 或 OpenEXR。需要 sRGB 图像时，可导出 8/16 位 PNG 或 16 位 TIFF。
+
+## 从源码启动
+
+以下命令在 Windows x64 的 PowerShell 中运行。准备好 Git 和 64 位 CPython 3.13（离线版使用 3.13.8）。Python 后端直接提供网页与静态资源，无需前端构建。
+
+### 1. 获取源码并安装基础依赖
+
+```powershell
+git clone --branch 0.1.0-Preview.2.6.6 https://github.com/TRADEOFF888/EvoVision-Studio.git
+cd EvoVision-Studio
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install numpy scipy Pillow opencv-python-headless tifffile
+```
+
+也可以从上方预发布页下载 **Source code (zip)**。解压后，在含有 `backend` 和 `dependencies.json` 的目录打开 PowerShell，从创建 `.venv` 的命令开始。基础环境可用于照片导入、曲线调色和导出，试用这些功能无需下载模型。
+
+### 2. 启动本地工作台
+
+```powershell
+$env:EVOVISION_MAIN_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
+& $env:EVOVISION_MAIN_PYTHON .\backend\server.py --port 8766 --data .local-data
+```
+
+终端输出 `"ready": true` 后，在浏览器打开 **http://127.0.0.1:8766/**。点击 **导入照片**，选择自己的 PNG 或 JPEG，调整一条曲线后导出 PNG，即可走通基础流程。内置样片和部分预览素材随完整离线包分发。
+
+服务仅监听本机，照片、任务、缓存与导出文件保存在 `.local-data`。保持终端打开，使用完毕按 `Ctrl+C` 停止服务。
+
+### 3. 检查服务和组件
+
+在另一个 PowerShell 窗口运行：
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8766/api/health |
+    Select-Object ok, workspaceVersion, mainRuntimeAvailable, modelAvailable, filmRuntimeAvailable
+```
+
+`ok` 为 `True` 表示服务已响应。基础环境中 `modelAvailable` 和 `filmRuntimeAvailable` 可以为 `False`。这两个字段分别检查权重文件和胶片解释器是否存在，完整渲染还需下列资源。
+
+## 按需安装渲染组件
+
+以下命令从仓库根目录运行。配置完成后重新执行上面的启动命令，使服务读取新环境。
+
+### Re-Click 深度与镜头
+
+1. 在主环境中安装推理依赖。下面默认安装 CPU 版。使用 NVIDIA GPU 且驱动兼容 CUDA 12.8 时，将第一行网址末尾的 `cpu` 改为 `cu128`。离线版使用 PyTorch 2.8.0 和 torchvision 0.23.0。[PyTorch 官方版本与安装索引](https://pytorch.org/get-started/previous-versions/#v280)
+
+   ```powershell
+   $torchIndex = 'https://download.pytorch.org/whl/cpu'
+   .\.venv\Scripts\python.exe -m pip install safetensors omegaconf einops addict imageio tqdm
+   .\.venv\Scripts\python.exe -m pip install torch==2.8.0 torchvision==0.23.0 --index-url $torchIndex
+   ```
+
+2. 补齐与该版本匹配的 Depth Anything 3 实现。已有同版完整离线环境时，把其中 `backend/nested_vendor/depth_anything_3/` 的内容按原路径补入源码树，保留仓库中的 `model/dinov2/vision_transformer.py` 适配文件。[上游源码与组件清单](licenses/SOURCES.json)
+3. 从固定修订下载 `model.safetensors` 和 `config.json`，将两者放入 `models/da3nested-giant-large-1.1/`。如已在其他位置存放，可将 `EVOVISION_V6_MODEL_FILE` 设为权重文件的绝对路径，并将配置放在其旁边。权重采用 CC BY-NC 4.0，预期 SHA-256 见依赖清单。[固定版本模型文件](https://huggingface.co/depth-anything/DA3NESTED-GIANT-LARGE-1.1/tree/b2359bdf726fb44ef62acca04d629dcf158053e7) · [依赖清单](dependencies.json)
+
+### 胶片渲染
+
+胶片引擎使用独立的 Python 3.13 环境和仓库内带修改的 Spektrafilm 0.3.4。已有同版离线环境时，可直接将 `EVOVISION_FILM_PYTHON` 设为其中 `runtime/film/python.exe` 的绝对路径。自行配置时，在仓库根目录运行：
+
+```powershell
+py -3.13 -m venv .venv\film
+.\.venv\film\Scripts\python.exe -m pip install numpy scipy Pillow tifffile colour-science scikit-image matplotlib opt-einsum numba OpenImageIO pyFFTW rawpy exiv2 lensfunpy
+$env:EVOVISION_FILM_PYTHON = (Resolve-Path .\.venv\film\Scripts\python.exe).Path
+```
+
+两种方式都需要为引擎补齐同版光谱滤镜、查找表（LUT）和 ICC 配置。将对应文件按原目录放入 `engine/source/work/camera_studio_next/vendor/spektrafilm/src/spektrafilm/data/` 下的 `filters/`、`luts/` 和 `icc/`。仓库已包含胶片与相纸的 profile JSON。离线版使用的具体库版本见[预发布说明](https://github.com/TRADEOFF888/EvoVision-Studio/releases/tag/0.1.0-Preview.2.6.6)，转换器的输入输出见[胶片转换器说明](engine/source/work/camera_user_app/deploy/film_isolation/public/README.md)。
 
 ## 从哪里读起
 
@@ -14,23 +87,15 @@ EvoVision Studio 是一款面向 Windows x64 的图像工作台，支持照片�
 | [backend/runtime_paths.py](backend/runtime_paths.py)、[dependencies.json](dependencies.json) | 查找 Python 解释器、模型和引擎的位置 |
 | [engine/source/work/](engine/source/work/) | 图像处理、镜头效果、胶片渲染及合成的实现 |
 
-## 检查源码
-
-在仓库根目录使用 Python 3.13 运行下面的命令，可以检查 Python 源文件的语法。此检查只编译字节码，无需安装模型或图像处理库。
+在仓库根目录可单独检查 Python 源文件的语法，此检查无需安装模型或图像处理库。
 
 ```powershell
-python -m compileall -q backend engine/source/work
-```
-
-如果已有与该预览版匹配的处理环境及资源，可以从仓库根目录直接启动后端。下面的命令让服务监听 `127.0.0.1:8766`，并将导入的照片、任务和导出结果写入仓库下的 `.local-data`。
-
-```powershell
-python backend/server.py --port 8766 --data .local-data
+py -3.13 -m compileall -q backend engine/source/work
 ```
 
 ## 发行包与源码的范围
 
-桌面启动器和安装程序在离线包中以编译后的 Windows 程序交付，仓库缺少重建这两个程序所需的工程文件。运行完整的处理流程还需另备匹配的 Python 环境、PyTorch 等库、Depth Anything 3 的其余实现与模型权重，以及胶片渲染用的其他标定数据和 ICC 色彩配置文件。界面的内置样片和预览图也随离线包单独分发。
+本仓库的源码来自完整离线安装包内的 `payload/studio-files.zip`，保留了前端、后端和引擎间的相对路径。上述步骤启动的是浏览器工作台。Windows 桌面窗口使用 WebView2 x64；桌面启动器和安装程序以编译后的程序随离线包交付，重建它们所需的工程文件未包含在此次源码发布中。
 
 ## 许可证
 
