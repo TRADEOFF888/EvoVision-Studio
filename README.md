@@ -13,31 +13,30 @@ EvoVision Studio 是一款在 Windows x64 本地运行的图像工作台。你�
 
 ## 从源码启动
 
-以下命令在 Windows x64 的 PowerShell 中运行。准备好 Git 和 64 位 CPython 3.13（离线版使用 3.13.8）。Python 后端直接提供网页与静态资源，无需前端构建。
+### Windows 一键启动
 
-### 1. 获取源码并安装基础依赖
+1. [下载含启动脚本的最新源码 ZIP](https://github.com/TRADEOFF888/EvoVision-Studio/archive/refs/heads/main.zip)，完整解压到可写目录。打开含 `README.md` 的文件夹，双击 **[Start-EvoVision.cmd](Start-EvoVision.cmd)**。上方预发布版链接保留的是发布当时的源码快照。
+2. 启动脚本会查找 **64 位 Python 3.13**。如果尚未安装且系统有 WinGet，按提示选择 `Y`，脚本会为当前用户安装 Python 并继续。没有 WinGet 时，可在 Python 官网选择 3.13.x 的 **Windows installer (64-bit)**，安装后再次双击脚本。[Python 官方 Windows 下载页](https://www.python.org/downloads/windows/)
+3. 首次启动会创建项目专用的 `.venv`，联网安装 [requirements.txt](requirements.txt) 中的五个基础库。就绪后会在默认浏览器打开 [http://127.0.0.1:8766/](http://127.0.0.1:8766/)。点击 **导入照片**，选择自己的 PNG 或 JPEG，调整曲线后即可导出 PNG。
+
+以后双击同一脚本即可复用已安装的依赖；工作台已在运行时，会重新打开原来的服务。使用期间请保留首次启动的终端窗口，按 `Ctrl+C` 可停止服务。照片、任务、缓存和导出文件保存在 `.local-data`。镜头模型与胶片运行时均按需另装。内置样片和部分预览素材随完整离线包分发。
+
+### 使用 PowerShell 手动启动
+
+如果偏好命令行，在 Windows x64 上安装 Git 和 64 位 CPython 3.13（离线版使用 3.13.8），然后运行：
 
 ```powershell
-git clone --branch 0.1.0-Preview.2.6.6 https://github.com/TRADEOFF888/EvoVision-Studio.git
+git clone https://github.com/TRADEOFF888/EvoVision-Studio.git
 cd EvoVision-Studio
 py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install numpy scipy Pillow opencv-python-headless tifffile
-```
-
-也可以从上方预发布页下载 **Source code (zip)**。解压后，在含有 `backend` 和 `dependencies.json` 的目录打开 PowerShell，从创建 `.venv` 的命令开始。基础环境可用于照片导入、曲线调色和导出，试用这些功能无需下载模型。
-
-### 2. 启动本地工作台
-
-```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 $env:EVOVISION_MAIN_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
 & $env:EVOVISION_MAIN_PYTHON .\backend\server.py --port 8766 --data .local-data
 ```
 
-终端输出 `"ready": true` 后，在浏览器打开 **http://127.0.0.1:8766/**。点击 **导入照片**，选择自己的 PNG 或 JPEG，调整一条曲线后导出 PNG，即可走通基础流程。内置样片和部分预览素材随完整离线包分发。
+终端输出 `"ready": true` 后，在浏览器打开 [http://127.0.0.1:8766/](http://127.0.0.1:8766/)。服务仅监听本机。默认端口被其他程序占用时，可将 `--port 8766` 改成其他空闲端口，并使用终端打印的地址。
 
-服务仅监听本机，照片、任务、缓存与导出文件保存在 `.local-data`。保持终端打开，使用完毕按 `Ctrl+C` 停止服务。
-
-### 3. 检查服务和组件
+### 检查服务和组件
 
 在另一个 PowerShell 窗口运行：
 
