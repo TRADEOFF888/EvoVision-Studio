@@ -1,0 +1,7 @@
+{
+  "pythonCandidates": [
+    "runtime/gpu/python.exe",
+    "runtime/main/python.exe"
+  ],
+  "browserMode": "desktop"
+}

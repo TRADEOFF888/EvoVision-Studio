@@ -1,0 +1,106 @@
+{
+  "status": "ready",
+  "render_version": "v3",
+  "supported_render_versions": [
+    "legacy_v1",
+    "v2",
+    "v3"
+  ],
+  "adapter_version": 3,
+  "engine": "spektrafilm",
+  "version": "0.3.4",
+  "commit": "3bb2c2d2801ff68b92019cf1dbcbb133d60832bc",
+  "source_url": "https://github.com/andreavolpato/spektrafilm",
+  "profiles": {
+    "film": [
+      {
+        "id": "kodak_vision3_250d",
+        "name": "Kodak Vision3 250D",
+        "available": true
+      },
+      {
+        "id": "kodak_vision3_500t",
+        "name": "Kodak Vision3 500T",
+        "available": true
+      },
+      {
+        "id": "kodak_vision3_50d",
+        "name": "Kodak Vision3 50D",
+        "available": false,
+        "disabled_reason": "Strict grayscale monotonicity failed at very dark exposure; initial six-combination probe retained."
+      }
+    ],
+    "print": [
+      {
+        "id": "kodak_2383",
+        "name": "Kodak 2383",
+        "available": true
+      },
+      {
+        "id": "kodak_2393",
+        "name": "Kodak 2393",
+        "available": true
+      }
+    ]
+  },
+  "defaults": {
+    "render_version": "v3",
+    "film_profile": "kodak_vision3_250d",
+    "print_profile": "kodak_2383",
+    "exposure_ev": 0,
+    "grain": false,
+    "halation": false,
+    "grain_strength": 0.5,
+    "halation_strength": 1.0,
+    "seed": 20261102,
+    "max_edge": 2048,
+    "response_mode": "photo_balanced",
+    "color_mode": "preserve",
+    "tone_strength": 0.5,
+    "color_strength": 1
+  },
+  "control_ranges": {
+    "shadow_recovery": [
+      0,
+      1
+    ],
+    "grain_strength": [
+      0,
+      2
+    ],
+    "halation_strength": [
+      0,
+      2
+    ],
+    "tone_strength": [
+      0,
+      1
+    ],
+    "color_strength": [
+      0,
+      1
+    ]
+  },
+  "omitted_render_version_means": "legacy_v1",
+  "checks_v2_passed": true,
+  "film_format_mm_long_edge": 36,
+  "input_contract": "HxWx3 float finite nonnegative linear sRGB .npy; JPEG-derived RGB is not scene-linear RAW",
+  "licenses": {
+    "code": "GPL-3.0",
+    "profiles_luts": "CC-BY-SA-4.0; retain upstream preamble",
+    "author": "Andrea Volpato"
+  },
+  "checks_passed": true,
+  "core_environment_only": true,
+  "gui_dependencies_intentionally_omitted": [
+    "napari",
+    "pyside6",
+    "qtpy",
+    "pyconify",
+    "markdown"
+  ],
+  "validation_scope": "Numerical/interface checks and synthetic 2K; not a stock reproduction validation.",
+  "checks_v3_passed": true,
+  "photo_input_adaptation": "Fixed stock grayscale anchors for display-derived RGB; optional upstream stock response. Not scene spectrum recovery.",
+  "runtime_resolution": "V6 dependencies.json, relative to installation root"
+}

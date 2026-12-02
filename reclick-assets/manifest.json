@@ -1,0 +1,270 @@
+{
+  "schema": 1,
+  "lens": {
+    "order": [
+      "clean",
+      "soft",
+      "cinema_silk",
+      "vintage",
+      "anamorphic_soft",
+      "portrait_bloom",
+      "precision_round",
+      "classic_round",
+      "hex_cinema",
+      "octa_vintage",
+      "vintage_oval"
+    ],
+    "items": {
+      "clean": {
+        "url": "/reclick-assets/lens/clean.webp",
+        "name": "Clean",
+        "description": "集中核心 · 平顺软边",
+        "model": "Sigma 50mm F1.4 DG HSM Art",
+        "photo": {
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sigma_50mm_f1.4_Art_lens_-_Diliff.jpg",
+          "title": "Sigma 50mm f1.4 Art lens - Diliff.jpg",
+          "author": "David Iliff (Diliff)",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "license": "CC BY-SA 3.0"
+        },
+        "kernelUrl": "/api/catalog/lenses/clean/preview"
+      },
+      "soft": {
+        "url": "/reclick-assets/lens/soft.webp",
+        "name": "Soft",
+        "description": "柔和中心 · 渐隐长尾",
+        "model": "Jupiter-9 85mm F2",
+        "photo": {
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Jupiter-9_85mm_f2_(3).jpg",
+          "title": "2023 Jupiter-9 85mm f2 (3).jpg",
+          "author": "Jacek Halicki",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "license": "CC BY-SA 4.0"
+        },
+        "kernelUrl": "/api/catalog/lenses/soft/preview"
+      },
+      "cinema_silk": {
+        "url": "/reclick-assets/lens/cinema_silk.webp",
+        "name": "Cinema Silk",
+        "description": "平顺过渡 · 轻微扩散",
+        "model": "Samyang Cine 85mm T1.5",
+        "photo": {
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Samyang_Cine_Lens_85mm_T1.5.jpg",
+          "title": "Samyang Cine Lens 85mm T1.5.jpg",
+          "author": "DYVER",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "license": "CC BY-SA 4.0"
+        },
+        "kernelUrl": "/api/catalog/lenses/cinema_silk/preview"
+      },
+      "vintage": {
+        "url": "/reclick-assets/lens/vintage.webp",
+        "name": "Vintage",
+        "description": "轻亮边缘 · 六边光斑",
+        "model": "Canon FD 50mm F1.4 S.S.C.",
+        "photo": {
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canon_FD50mmF14_SSC.jpg",
+          "title": "Canon FD50mmF14 SSC.jpg",
+          "author": "Hiyotada",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "license": "CC0"
+        },
+        "kernelUrl": "/api/catalog/lenses/vintage/preview"
+      },
+      "anamorphic_soft": {
+        "url": "/reclick-assets/lens/anamorphic_soft.webp",
+        "name": "Anamorphic Soft",
+        "description": "纵向椭圆 · 柔和外缘",
+        "model": "LAOWA Sunlight 2X FF Anamorphic Zoom",
+        "photo": {
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:LAOWA_Sunlight_2X_FF_Anamorphic_Zoom_Cinema_Lenses_20260516102540.jpg",
+          "title": "LAOWA Sunlight 2X FF Anamorphic Zoom Cinema Lenses 20260516102540.jpg",
+          "author": "TurnOnTheNight",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "license": "CC BY-SA 4.0"
+        },
+        "kernelUrl": "/api/catalog/lenses/anamorphic_soft/preview"
+      },
+      "portrait_bloom": {
+        "url": "/reclick-assets/lens/portrait_bloom.webp",
+        "name": "Portrait Bloom",
+        "description": "细致核心 · 柔光扩散",
+        "model": "Sigma 105mm F1.4 DG HSM Art",
+        "photo": {
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sigma_105mm_F1.4_DG_HSM_Art_lens,_top_view.jpg",
+          "title": "Sigma 105mm F1.4 DG HSM Art lens, top view.jpg",
+          "author": "Lysippos",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "license": "CC0"
+        },
+        "kernelUrl": "/api/catalog/lenses/portrait_bloom/preview"
+      },
+      "precision_round": {
+        "url": "/reclick-assets/lens/precision_round.webp",
+        "name": "Precision Round",
+        "description": "规整圆斑 · 清晰轮廓",
+        "model": "Leica Summilux-SL 50mm F1.4 ASPH.",
+        "photo": {
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leica_SUMMILUX-SL_1-1.4-50_ASPH..jpg",
+          "title": "Leica SUMMILUX-SL 1-1.4-50 ASPH..jpg",
+          "author": "Ferencvizi",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "license": "CC BY-SA 4.0"
+        },
+        "kernelUrl": "/api/catalog/lenses/precision_round/preview"
+      },
+      "classic_round": {
+        "url": "/reclick-assets/lens/classic_round.webp",
+        "name": "Classic Round",
+        "description": "柔圆中心 · 缓衰长尾",
+        "model": "Carl Zeiss Planar 50mm F1.7",
+        "photo": {
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carl_Zeiss_Planar_50_f17.jpg",
+          "title": "Carl Zeiss Planar 50 f17.jpg",
+          "author": "Denis Barthel",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "license": "CC BY-SA 4.0"
+        },
+        "kernelUrl": "/api/catalog/lenses/classic_round/preview"
+      },
+      "hex_cinema": {
+        "url": "/reclick-assets/lens/hex_cinema.webp",
+        "name": "Hex Cinema",
+        "description": "圆角六叶 · 均匀核心",
+        "model": "Samyang Cine 24mm T1.5",
+        "photo": {
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Samyang_Cine_Lens_24mm_T1.5_-_01.jpg",
+          "title": "Samyang Cine Lens 24mm T1.5 - 01.jpg",
+          "author": "DYVER",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "license": "CC BY-SA 4.0"
+        },
+        "kernelUrl": "/api/catalog/lenses/hex_cinema/preview"
+      },
+      "octa_vintage": {
+        "url": "/reclick-assets/lens/octa_vintage.webp",
+        "name": "Octa Vintage",
+        "description": "复古八叶 · 边缘微亮",
+        "model": "Helios-44-2 58mm F2",
+        "photo": {
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Helios-44-2_58_mm_F2_--_2023_--_0038-44.jpg",
+          "title": "Helios-44-2 58 mm F2 -- 2023 -- 0038-44.jpg",
+          "author": "© Anil Öztas",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "license": "CC BY-SA 4.0"
+        },
+        "kernelUrl": "/api/catalog/lenses/octa_vintage/preview"
+      },
+      "vintage_oval": {
+        "url": "/reclick-assets/lens/vintage_oval.webp",
+        "name": "Vintage Oval",
+        "description": "斜向椭圆 · 柔缓轮廓",
+        "model": "ISCO Edixa Westanar 180mm F4",
+        "photo": {
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Isco_edixa_westanar_4_180_1.jpg",
+          "title": "Isco edixa westanar 4 180 1.jpg",
+          "author": "Denis Barthel",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "license": "CC BY-SA 4.0"
+        },
+        "kernelUrl": "/api/catalog/lenses/vintage_oval/preview"
+      }
+    },
+    "attribution": "各镜身照片沿用原始许可。旧版已裁切、分离、旋转及缩放；镜身用于风格识别，光斑由 EvoVision 自研 PSF 生成。"
+  },
+  "film": {
+    "source": "/reclick-assets/film-source.webp",
+    "items": {
+      "fujifilm_c200": {
+        "url": "/reclick-assets/film/fujifilm_c200.webp",
+        "name": "Fujifilm C200"
+      },
+      "fujifilm_pro_400h": {
+        "url": "/reclick-assets/film/fujifilm_pro_400h.webp",
+        "name": "Fujifilm Pro 400H"
+      },
+      "fujifilm_provia_100f": {
+        "url": "/reclick-assets/film/fujifilm_provia_100f.webp",
+        "name": "Fujifilm Provia 100F"
+      },
+      "fujifilm_velvia_100": {
+        "url": "/reclick-assets/film/fujifilm_velvia_100.webp",
+        "name": "Fujifilm Velvia 100"
+      },
+      "fujifilm_xtra_400": {
+        "url": "/reclick-assets/film/fujifilm_xtra_400.webp",
+        "name": "Fujifilm X-Tra 400"
+      },
+      "kodak_ektachrome_100": {
+        "url": "/reclick-assets/film/kodak_ektachrome_100.webp",
+        "name": "Kodak Ektachrome 100"
+      },
+      "kodak_ektar_100": {
+        "url": "/reclick-assets/film/kodak_ektar_100.webp",
+        "name": "Kodak Ektar 100"
+      },
+      "kodak_gold_200": {
+        "url": "/reclick-assets/film/kodak_gold_200.webp",
+        "name": "Kodak Gold 200"
+      },
+      "kodak_kodachrome_64": {
+        "url": "/reclick-assets/film/kodak_kodachrome_64.webp",
+        "name": "Kodak Kodachrome 64"
+      },
+      "kodak_portra_160": {
+        "url": "/reclick-assets/film/kodak_portra_160.webp",
+        "name": "Kodak Portra 160"
+      },
+      "kodak_portra_400": {
+        "url": "/reclick-assets/film/kodak_portra_400.webp",
+        "name": "Kodak Portra 400"
+      },
+      "kodak_portra_800": {
+        "url": "/reclick-assets/film/kodak_portra_800.webp",
+        "name": "Kodak Portra 800"
+      },
+      "kodak_portra_800_push1": {
+        "url": "/reclick-assets/film/kodak_portra_800_push1.webp",
+        "name": "Kodak Portra 800 (Push 1)"
+      },
+      "kodak_portra_800_push2": {
+        "url": "/reclick-assets/film/kodak_portra_800_push2.webp",
+        "name": "Kodak Portra 800 (Push 2)"
+      },
+      "kodak_ultramax_400": {
+        "url": "/reclick-assets/film/kodak_ultramax_400.webp",
+        "name": "Kodak Ultramax 400"
+      },
+      "kodak_verita_200d": {
+        "url": "/reclick-assets/film/kodak_verita_200d.webp",
+        "name": "Kodak Verita 200D"
+      },
+      "kodak_vision3_200t": {
+        "url": "/reclick-assets/film/kodak_vision3_200t.webp",
+        "name": "Kodak Vision3 200T"
+      },
+      "kodak_vision3_250d": {
+        "url": "/reclick-assets/film/kodak_vision3_250d.webp",
+        "name": "Kodak Vision3 250D"
+      },
+      "kodak_vision3_500t": {
+        "url": "/reclick-assets/film/kodak_vision3_500t.webp",
+        "name": "Kodak Vision3 500T"
+      },
+      "kodak_vision3_50d": {
+        "url": "/reclick-assets/film/kodak_vision3_50d.webp",
+        "name": "Kodak Vision3 50D"
+      }
+    },
+    "width": 320,
+    "height": 180,
+    "processing": "Re-Click Spektrafilm V4. Fixed 320 × 180 stock proofs from the distributed Re-Click release.",
+    "photo": {
+      "title": "Close-up of espresso machine with two brown coffee cups",
+      "author": "Chevanon Photography",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Close-up_of_espresso_machine_with_two_brown_coffee_cups.jpg"
+    }
+  }
+}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23202126'/%3E%3Cg stroke='%23a5c4e3' stroke-width='1.7' stroke-linejoin='round' fill='none'%3E%3Ccircle cx='16' cy='16' r='12'/%3E%3Cpath d='m16 9 6 3.5v7L16 23l-6-3.5v-7zM16 9l7-4m-1 7.5 6 3.5m-6 3.5v6M16 23l-6 4m0-7.5L4 16m6-3.5v-7'/%3E%3C/g%3E%3C/svg%3E">
+  <title>EvoVision Studio · 图像工作台</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="panel.css">
+  <link rel="stylesheet" href="rgb-panel.css">
+  <link rel="stylesheet" href="refraction.css">
+  <link rel="stylesheet" href="reclick.css">
+  <link rel="stylesheet" href="desktop.css">
+  <link rel="stylesheet" href="interaction.css">
+  <link rel="stylesheet" href="app-settings.css">
+  <link rel="stylesheet" href="card-preferences.css">
+  <link rel="stylesheet" href="io-settings.css">
+  <link rel="stylesheet" href="activity-center.css">
+  <script src="app-preferences.js"></script>
+  <script defer src="interaction.js"></script>
+  <script src="curve-card.js"></script>
+</head>
+<body>
+  <header class="global-bar">
+    <button class="brand" id="app-menu-button" aria-label="EvoVision Studio" title="应用菜单" aria-haspopup="menu" aria-expanded="false" aria-controls="app-menu"><span class="brand-mark" aria-hidden="true"></span><b>EvoVision</b><span class="edition">Studio</span><span class="brand-chevron" aria-hidden="true"></span></button>
+    <nav id="studio-tabs" aria-label="工作区标签"></nav>
+    <span id="doc-name" hidden></span>
+    <div id="pick-bar" hidden><span id="pick-label"></span><button id="pick-done">结束定位</button></div>
+    <span id="plugin-progress" hidden role="status" aria-live="polite"></span>
+    <button id="activity-indicator" hidden title="查看后台任务" aria-label="查看后台任务"><i data-icon="clock"></i><span></span></button>
+    <div class="header-actions">
+    <div class="global-view">
+      <label class="zoom-control" title="预览缩放"><i data-icon="zoom"></i><select id="zoom" aria-label="预览缩放"><option value="auto">自适应</option><option value="fit">完整画面</option><option value="height">贴合高度</option><option value="0.5">50%</option><option value="1">100%</option><option value="2">200%</option></select></label>
+      <span class="v-rule"></span>
+      <button id="compact-edit" class="compact-only" aria-expanded="false" aria-controls="inspector"><i data-icon="sliders"></i>编辑</button>
+    </div>
+      <div class="history-tools">
+        <button class="icon-btn" id="undo" title="撤销 (Ctrl+Z)" aria-label="撤销" disabled><i data-icon="undo"></i></button>
+        <button class="icon-btn" id="redo" title="重做 (Ctrl+Shift+Z)" aria-label="重做" disabled><i data-icon="redo"></i></button>
+        <button class="icon-btn" id="history" title="历史记录" aria-label="历史记录"><i data-icon="history"></i></button>
+      </div>
+      <span class="v-rule"></span>
+      <button class="import-btn" id="open-file" aria-label="导入照片"><i data-icon="folder"></i><span>导入照片</span></button>
+      <button id="import-menu" title="最近照片与工程迁移" aria-label="最近照片与工程迁移"><i data-icon="down"></i></button>
+      <button class="primary" id="export"><i data-icon="export"></i>导出</button>
+    </div>
+  </header>
+  <section id="plugin-views" aria-label="插件编辑器" hidden></section>
+  <main class="workspace">
+    <section class="preview" id="board" aria-label="照片">
+      <div id="view-aperture">
+      <div id="photo-frame" tabindex="0" role="group" aria-label="照片预览，滚轮围绕指针缩放，拖动平移" hidden>
+        <canvas id="picture" aria-label="当前编辑结果"></canvas>
+        <div id="before-wrap" hidden><canvas id="before" aria-label="原片"></canvas></div>
+        <div id="compare-tags" hidden><span>原片</span><span>当前</span></div>
+        <button id="split" hidden role="slider" aria-label="原片对比分界" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span>‹ ›</span></button>
+        <div id="picker" hidden><button id="picker-cross" aria-label="拖动中心或使用方向键微调"></button></div>
+        <canvas id="crop-preview" hidden aria-label="整图裁切预览"></canvas>
+        <div id="crop-overlay" hidden>
+          <svg id="crop-mask" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path fill-rule="evenodd"></path></svg>
+          <div id="crop-box" tabindex="0" role="group" aria-label="裁切区域，方向键移动，Shift加大步长">
+            <span class="crop-grid" aria-hidden="true"></span>
+            <button type="button" data-crop-handle="nw" aria-label="调整裁切左上角"></button><button type="button" data-crop-handle="n" aria-label="调整裁切上边"></button><button type="button" data-crop-handle="ne" aria-label="调整裁切右上角"></button>
+            <button type="button" data-crop-handle="w" aria-label="调整裁切左边"></button><button type="button" data-crop-handle="e" aria-label="调整裁切右边"></button>
+            <button type="button" data-crop-handle="sw" aria-label="调整裁切左下角"></button><button type="button" data-crop-handle="s" aria-label="调整裁切下边"></button><button type="button" data-crop-handle="se" aria-label="调整裁切右下角"></button>
+          </div>
+        </div>
+      </div>
+      </div>
+      <div class="preview-tools" role="toolbar" aria-label="预览工具">
+        <button id="compare" aria-label="原片对比" aria-pressed="false" title="原片对比 (C)"><i data-icon="compare"></i><span>对比</span></button>
+        <span class="preview-tool-rule" aria-hidden="true"></span>
+        <button id="crop" aria-label="裁切" aria-pressed="false" title="裁切照片 (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v12a2 2 0 0 0 2 2h12M3 7h12a2 2 0 0 1 2 2v12"/></svg><span>裁切</span></button>
+      </div>
+      <div id="crop-actions" hidden role="toolbar" aria-label="裁切工具">
+        <label>比例<select id="crop-ratio" aria-label="裁切比例"><option value="free">自由</option><option value="original">原始</option><option value="1">1 : 1</option><option value="1.3333333333">4 : 3</option><option value="1.5">3 : 2</option><option value="1.7777777778">16 : 9</option></select></label>
+        <span id="crop-size" aria-live="off"></span>
+        <button id="crop-reset" title="恢复整图裁切范围">复位</button>
+        <button id="crop-cancel">取消</button><button id="crop-apply">应用裁切</button>
+      </div>
+      <span id="view-status" aria-live="off"></span>
+    </section>
+    <aside id="inspector" aria-label="图像编辑区">
+      <div id="panel-divider" role="separator" aria-label="预览区宽度" aria-controls="board inspector" aria-orientation="vertical" aria-valuemin="53" aria-valuemax="85" aria-valuenow="70" tabindex="0" title="拖动调整分区宽度，双击恢复自适应；可用左右方向键微调"></div>
+      <section id="overview" aria-labelledby="overview-title">
+        <div class="overview-head">
+          <div class="overview-switch" id="overview-title" role="group" aria-label="色彩总览">
+            <button data-overview="hist" aria-pressed="true">直方图</button>
+            <button data-overview="looks" aria-pressed="false">预设</button>
+          </div>
+          <div class="overview-tools">
+          <div id="channel-picker" role="group" aria-label="直方图通道">
+            <button data-channel="rgb" aria-pressed="true">RGB</button><button data-channel="r" aria-pressed="false" aria-label="红色通道">R</button><button data-channel="g" aria-pressed="false" aria-label="绿色通道">G</button><button data-channel="b" aria-pressed="false" aria-label="蓝色通道">B</button>
+          </div>
+          <span class="overview-rule" aria-hidden="true"></span>
+          <button id="color-info" class="overview-icon" title="照片与色彩信息" aria-label="照片与色彩信息"><i data-icon="info"></i></button>
+          <button id="reset-all" class="overview-icon" disabled title="重置当前照片的全部编辑（可撤销）" aria-label="重置当前照片的全部编辑"><i data-icon="reset"></i></button>
+          <button id="customize-cards" class="overview-icon" title="自定义功能栏" aria-label="自定义功能栏"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>
+          <button id="compact-close" class="icon-btn compact-only" aria-label="收起编辑区"><i data-icon="close"></i></button>
+          </div>
+        </div>
+        <div id="hist-room"><div class="hist-plot"><canvas id="histogram" width="560" height="100" aria-label="当前画面的 RGB 直方图"></canvas></div>
+        <div class="hist-scale" aria-hidden="true"><span>0</span><span>64</span><span>128</span><span>192</span><span>255</span></div>
+        </div><div id="look-room" hidden><div class="look-head"><h2>照片预设</h2><button id="presets" title="将当前编辑保存到预设" aria-label="存为预设"><i data-icon="plus"></i>存为预设</button></div>
+        <div id="looks" aria-label="编辑预设"></div></div>
+      </section>
+      <section id="tool-card" data-owner="adjust" aria-label="调节卡片">
+        <nav class="panel-tabs" role="tablist" aria-label="编辑分类">
+          <button id="tab-adjust" role="tab" data-tab="adjust" aria-selected="true" aria-controls="panel-scroll"><i data-icon="sliders"></i>调整</button>
+          <button id="tab-color" role="tab" data-tab="color" aria-selected="false" aria-controls="panel-scroll" tabindex="-1"><i data-icon="wheel"></i>色彩</button>
+          <button id="tab-effects" role="tab" data-tab="effects" aria-selected="false" aria-controls="panel-scroll" tabindex="-1"><i data-icon="spark"></i>质感</button>
+        </nav>
+        <div id="panel-scroll" role="tabpanel" aria-labelledby="tab-adjust" tabindex="0"><div id="edit-panel"></div></div>
+      </section>
+    </aside>
+  </main>
+  <aside id="plugin-dock" aria-label="插件">
+    <button id="plugin-toggle" aria-label="展开插件" aria-controls="plugin-tray" aria-expanded="false" title="插件"><i data-icon="plugin"></i></button>
+    <section id="plugin-tray" hidden aria-labelledby="plugin-title">
+      <div class="plugin-heading"><h2 id="plugin-title">前置插件</h2><span id="rack-count">0 / 5</span><button class="icon-btn" id="plugin-close" title="收起插件" aria-label="收起插件"><i data-icon="close"></i></button></div>
+      <ol class="plugin-list"><li><button id="rack-open" class="rack-product" title="打开 Re-Click 标签"><span class="rack-mark" aria-hidden="true">R</span><span class="rack-caption"><strong>Re-Click</strong><small id="rack-status">镜头与胶片</small></span><span id="rack-action">载入</span></button><button id="rack-remove" class="icon-btn" title="从当前照片移除 Re-Click" aria-label="从当前照片移除 Re-Click" hidden><i data-icon="close"></i></button></li></ol>
+    </section>
+  </aside>
+  <span id="flash" role="status" hidden></span>
+  <div id="app-menu" popover="auto" role="menu" aria-label="应用菜单">
+    <button type="button" role="menuitem" data-page="workspace"><i data-icon="sliders"></i>设置<kbd>Ctrl+,</kbd></button>
+    <button type="button" role="menuitem" data-page="tasks"><i data-icon="clock"></i>任务与导出</button>
+    <button type="button" role="menuitem" data-page="plugins"><i data-icon="plugin"></i>插件管理</button>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top"><h2 id="dialog-title"></h2><button class="icon-btn" data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+  <input type="file" id="image-input" accept=".jpg,.jpeg,.png,.webp,.bmp,.tiff,.tif,.exr,.hdr" hidden>
+  <script src="studio-tabs.js"></script><script src="project-transfer.js"></script><script src="detail-preview.js"></script><script src="studio-home.js"></script>
+  <script src="card-preferences.js"></script><script src="io-settings.js"></script><script src="activity-center.js"></script><script src="app-settings.js"></script>
+  <script src="font.js"></script><script src="curves.js"></script><script src="renderer.js"></script><script src="linear-grade.js"></script><script src="linear-export.js"></script><script src="rgb-panel.js"></script><script src="refraction.js"></script><script src="panel.js"></script><script src="reclick.js"></script><script src="host-ui.js"></script><script src="workspace.js"></script>
+</body>
+</html>

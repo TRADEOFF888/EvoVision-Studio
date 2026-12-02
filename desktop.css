@@ -1,0 +1,69 @@
+:root {--workspace-bar-height:58px}
+body {grid-template-rows:var(--workspace-bar-height) minmax(0,1fr)}
+.global-bar {height:var(--workspace-bar-height);border:0}
+#plugin-views {position:fixed;inset:var(--workspace-bar-height) 0 0;z-index:12;background:#111}
+#plugin-views iframe {display:block;width:100%;height:100%;border:0;background:#111}
+.viewing-plugin>.workspace,.viewing-plugin>#plugin-dock {visibility:hidden}
+.viewing-plugin .header-actions,.viewing-plugin #pick-bar,.viewing-plugin #plugin-progress {visibility:hidden}
+#studio-tabs {display:flex;align-items:center;gap:4px;flex:1;min-width:0;height:36px;overflow-x:auto;scrollbar-width:none;color:#bdbdb8}
+#studio-tabs>div {display:flex;align-items:center;flex:none;height:32px;border-radius:7px}
+#studio-tabs>div:has([aria-pressed=true]) {background:#292927;color:#f3f2ed}
+#studio-tabs button {height:100%;padding:0 13px;font-size:13px;white-space:nowrap}
+#studio-tabs [data-close-tab] {padding:0 8px}
+#plugin-tray {width:min(280px,calc(100vw - 48px));padding:0;overflow:hidden;background:#191918;border:0;border-radius:12px;box-shadow:0 12px 36px #0007}
+.plugin-heading {padding:12px 14px 10px;gap:12px}
+.plugin-heading h2 {font-size:14px;font-weight:600}
+.plugin-list {display:flex;flex-direction:column;list-style:none;margin:0;padding:4px 5px}
+.plugin-list li {display:flex;align-items:center}
+.plugin-list .rack-product {min-width:0;flex:1}
+.plugin-list #rack-remove {width:24px;height:24px;flex:none}
+.plugin-list .rack-product {display:flex;gap:10px;align-items:center;margin:0;padding:10px 8px;min-height:50px;border-radius:7px}
+.plugin-list .rack-product:hover {background:#272725}
+.plugin-list .rack-mark {width:30px;height:30px;border-radius:7px;font-size:16px}
+.plugin-list .rack-caption {flex:1;min-width:0}
+.plugin-list strong {font-size:14px;line-height:1.4}
+.plugin-list small {font-size:11px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plugin-list #rack-action {font-size:12px;padding:3px 7px}
+#import-menu {align-self:center;margin-left:-7px;padding:6px 5px;color:#b1b0ab}
+#import-menu svg {width:12px;height:12px}
+
+/* Surfaces and spacing define sections; plots, image selections and focus rings keep their own marks. */
+#inspector,#overview,.panel-tabs button,.sp-section,.sp-control-break,.sp-subheading,
+.sp-curve-card-header,.srgb-header,.sp-rgb-group,.sp-reference,.sp-curve-mode-wrap,
+.srgb-channel-bar,#plugin-toggle,.dialog-top,.dialog-row,.sp-curve-tabs {border:0}
+.srgb-frame,.sp-reference-curve-frame,.sp-curve-background {stroke:none}
+.sp-curve-card {box-shadow:none}
+.global-bar .v-rule,.overview-rule,.preview-tool-rule {display:none}
+.sp-section {margin-block:6px;border-radius:9px;background:#191919;padding-inline:10px}
+.sp-subheading {padding-left:0}
+#panel-divider:is(:hover,:focus-visible)::after,.workspace.resizing #panel-divider::after {background:#b9b9b4}
+@media(max-width:859px) {
+  :root {--workspace-bar-height:46px}
+  #studio-tabs button {padding-inline:8px}
+  .global-bar .brand .edition,.global-bar .import-btn span {display:none}
+}
+@media(max-width:650px) {
+  .global-bar .brand b,.global-bar .brand .edition {display:none}
+  .global-bar .brand .brand-mark {display:block;width:22px;height:22px}
+  .global-bar .header-actions,.global-bar .history-tools {gap:1px}
+}
+
+/* Axes of the editing workspace continue across the photo and inspector. */
+#inspector {padding-block:0}
+/* The inspector uses neutral type in every theme. Charts and hue controls keep their data colors. */
+#inspector {--inspector-text:#fff;color:var(--inspector-text)}
+#inspector :where(:not(svg, svg *)) {color:var(--inspector-text)!important}
+#inspector svg text {fill:var(--inspector-text)}
+
+.sp-curve-card,.srgb-card {margin-block:6px;border:0;border-radius:9px;background:#191919}
+.sp-curve-card-header,.srgb-header {cursor:pointer;list-style:none}
+.sp-curve-card-header::-webkit-details-marker,.srgb-header::-webkit-details-marker {display:none}
+.curve-header-action,.curve-card-arrow {display:grid;place-items:center;width:28px;height:28px;flex:none;border:0;border-radius:5px;color:#b1b1b5;background:transparent}
+.curve-header-action:hover,.curve-header-action[data-held=true] {background:#ffffff0d;color:#eeedef}
+.sp-curve-card-header .sp-curve-info {margin-inline-end:auto}
+.curve-header-action svg,.curve-card-arrow svg {width:16px;height:16px;fill:none;stroke:currentColor}
+.curve-card-arrow {width:16px}
+details[open]>summary .curve-card-arrow {rotate:90deg}
+.sp-reference-curve-frame,.srgb-frame {fill:#1d1d23;stroke:#333339;stroke-width:1}
+.sp-curve-card .sp-reference-curve-line,.srgb-card .srgb-line.is-active {stroke-width:4}
+.sp-reference-node,.srgb-node {fill:#e2e2e9}

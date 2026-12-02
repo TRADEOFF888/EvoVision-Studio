@@ -1,0 +1,59 @@
+.global-bar #app-menu-button {
+  flex:none; gap:5px; padding:5px 6px; margin-left:-6px; border-radius:7px;
+  color:inherit; background:transparent;
+}
+.global-bar #app-menu-button:is(:hover,[aria-expanded=true]) {background:#202020}
+.brand-chevron {width:6px;height:6px;margin:0 3px 3px 2px;border:solid currentColor;border-width:0 1.3px 1.3px 0;transform:rotate(45deg);color:#9e9e9a}
+#app-menu {
+  position:fixed; inset:auto; margin:0; width:208px; padding:5px; border:0;
+  background:#232322; color:#efefed; border-radius:10px; box-shadow:0 9px 32px #0008;
+}
+#app-menu button {display:flex;align-items:center;gap:12px;width:100%;padding:9px 11px;border-radius:6px;text-align:left;font-size:14px}
+#app-menu button:is(:hover,:focus-visible) {background:#333331}
+#app-menu svg {width:16px;height:16px;color:#bcc1c1}
+#app-menu kbd {margin-left:auto;font:inherit;font-size:12px;color:#b0b0ac}
+#activity-indicator {flex:none;min-width:36px;font-variant-numeric:tabular-nums}
+#activity-indicator svg {width:14px;height:14px}
+#customize-cards svg {width:16px;height:16px;stroke:none}
+#dialog.settings-dialog {
+  width:min(728px,calc(100vw - 32px)); max-width:none; max-height:calc(100dvh - 32px);
+  padding:0; border:0; background:#1a1a1a; color:#e9e9e5; border-radius:14px;
+  box-shadow:0 18px 75px #0009; overflow:hidden; color-scheme:dark;
+}
+#dialog.settings-dialog::backdrop {background:rgb(0 0 0 / .42)}
+.settings-dialog .dialog-top {padding:14px 18px 13px 24px;background:#1a1a1a;display:flex;align-items:center;justify-content:space-between}
+.settings-dialog #dialog-title {font-size:17px;font-weight:600;line-height:1.35}
+.settings-dialog #dialog-body {padding:0}
+.settings-shell {display:grid;grid-template-columns:152px minmax(0,1fr);height:min(450px,calc(100dvh - 116px))}
+.settings-nav {padding:7px 9px 16px 12px;display:flex;flex-direction:column;gap:3px;overflow-y:auto}
+.settings-nav button {padding:10px 12px;border-radius:7px;color:#bdbdb7;text-align:left;font-size:14px;line-height:1.4}
+.settings-nav button:hover,.settings-row button:hover {background:#343433;color:#fff}
+.settings-nav button[aria-current] {background:#30302f;color:#f3f3ee;font-weight:600}
+.settings-content {min-width:0;overflow:auto;padding:16px 24px 24px;background:#212120;border-top-left-radius:11px;scrollbar-color:#51514e transparent}
+.settings-content h2 {margin:0 0 16px;font-size:18px;line-height:1.4;font-weight:600}
+.settings-section + .settings-section {margin-top:22px}
+.settings-section h3 {margin:0 0 7px;color:#b5b6ae;font-size:13px;font-weight:550}
+.settings-row {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:5px 0;font-size:14px}
+.settings-row + .settings-row {border-top:1px solid #ffffff09}
+.settings-row :is(select,button) {border:0;border-radius:6px;padding:6px 10px;max-width:60%;font:inherit;font-size:13px;background:#2f2f2e;color:#eeeee9}
+.settings-row>span:first-child {flex-shrink:0}
+.settings-dialog :is(button,select) {transition:background-color 100ms ease-out,scale 100ms ease-out}
+.settings-dialog button:enabled:active {scale:.98}
+.settings-row select {min-width:106px}
+.settings-row kbd {font:inherit;font-size:13px;color:#bcbcb5}
+.settings-font {display:flex;align-items:center;justify-content:flex-end;gap:9px;min-width:0}
+.settings-font #font-status {max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#bdbdb8}
+.settings-font #pick-font {white-space:nowrap;max-width:none}
+.settings-feedback {font-size:13px;color:var(--accent)}
+.center-dialog .settings-shell {grid-template-columns:minmax(0,1fr);height:min(400px,calc(100dvh - 116px))}
+.center-dialog .settings-content {border-radius:0;padding-top:16px}
+@media(max-width:580px) {
+  #dialog.settings-dialog {width:calc(100vw - 16px);max-height:calc(100dvh - 16px)}
+  .settings-shell {grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:min(545px,calc(100dvh - 82px))}
+  .settings-nav {flex-direction:row;padding:0 12px 8px;overflow:auto}
+  .settings-nav button {flex:none;padding:7px 9px;font-size:13px}
+  .settings-content {padding:14px 16px 20px;border-radius:0}
+  .center-dialog .settings-shell {grid-template-rows:minmax(0,1fr)}
+  .settings-row {gap:8px}
+  .settings-font #font-status {max-width:90px}
+}

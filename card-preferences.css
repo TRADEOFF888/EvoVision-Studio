@@ -1,0 +1,44 @@
+.cp-manager {display:grid;gap:12px;min-width:0;font-family:inherit;color:var(--ink,#e9e8e3)}
+.cp-manager button,.cp-manager select,.cp-context button,.cp-toast button {font:inherit;color:inherit}
+.cp-tools,.cp-group,.cp-arrows,.cp-card-name,.cp-toast,.cp-hidden-notice {display:flex;align-items:center}
+.cp-tools {justify-content:space-between;flex-wrap:wrap;gap:8px}
+.cp-group {padding:3px;gap:2px;border-radius:8px;background:#151515}
+.cp-group button,.cp-filter,.cp-restore,.cp-arrows button,.cp-context button,.cp-hidden-notice button,.cp-empty button,.cp-pin,.cp-toast button {border:0;border-radius:6px;cursor:pointer}
+.cp-group button {padding:7px 11px;background:transparent;color:#a8a8a6}
+.cp-group [aria-pressed=true] {background:#333330;color:#f2f1ec}
+.cp-filter {min-height:31px;padding:3px 6px;background:#252524;color:#e2e2dd}
+.cp-card-list {margin:0;padding:0;list-style:none;overflow:hidden;border-radius:10px;background:#222221}
+.cp-card-row {display:flex;align-items:center;gap:8px;padding:3px 10px;min-height:43px}
+.cp-card-row + .cp-card-row {border-top:1px solid #ffffff09}
+.cp-card-row:focus-within,.cp-card-row:hover {background:#2a2a28}
+.cp-card-row.cp-target {box-shadow:inset 0 -2px var(--accent,#a5c4e3)}
+.cp-dragging {opacity:.55}
+.cp-grip {flex:none;width:19px;height:30px;cursor:grab;display:grid;place-items:center;color:#868682}
+.cp-grip::before {content:'';width:8px;height:12px;background:radial-gradient(circle at 1.2px 1.2px,currentColor 1.1px,transparent 1.3px) 0 0/4px 4px}
+.cp-grip:active {cursor:grabbing}
+.cp-card-name {gap:10px;flex:1;min-width:0;padding:5px 0;cursor:pointer;color:#e6e5df}
+.cp-card-name input {accent-color:var(--accent,#a5c4e3);width:16px;height:16px;flex:none;margin:0;cursor:pointer}
+.cp-arrows {gap:2px}
+.cp-arrows button {width:29px;height:29px;background:transparent;color:#b9b9b3;font-size:16px}
+.cp-arrows button:not(:disabled):hover,.cp-group button:not([aria-pressed=true]):hover,.cp-context button:hover,.cp-context button:focus-visible {background:#3b3b38;color:#f6f5ef}
+.cp-arrows button:disabled,.cp-restore:disabled {opacity:.34;cursor:default}
+.cp-restore {justify-self:start;min-height:31px;padding:5px 9px;background:#292927}
+.cp-list-empty {padding:16px;color:#b4b4ac}
+.cp-context,.cp-toast {position:fixed;z-index:120;background:#292928;color:#f0efe8;border-radius:9px;box-shadow:0 8px 22px #0008}
+.cp-context {display:grid;gap:2px;min-width:132px;padding:5px}
+.cp-context button {padding:7px 10px;text-align:start;background:transparent}
+.cp-toast {left:50%;bottom:20px;max-width:calc(100vw - 24px);transform:translateX(-50%);gap:16px;padding:6px 8px 6px 12px}
+.cp-empty {display:grid;place-items:center;min-height:100px}
+.cp-hidden-notice {gap:6px;justify-content:space-between;padding:6px 2px;color:#c5c5bd;font-size:12px}
+.cp-hidden-notice button,.cp-empty button,.cp-pin,.cp-toast button {padding:5px 8px;background:#2b2b29;color:var(--accent,#a5c4e3);font:inherit}
+.sp-editor .cp-pin {flex:none;font-size:11px;line-height:1.2;white-space:nowrap}
+/* Keep curve channels and header actions in their columns when a hidden card is previewed. */
+@container (max-width:390px) {
+  .sp-editor :is(.sp-curve-card-header,.srgb-header):has(.cp-pin:not([hidden])) {
+    position:relative;height:76px;padding-block-end:31px;
+  }
+  .sp-editor :is(.sp-curve-card-header,.srgb-header)>.cp-pin:not([hidden]) {
+    position:absolute;inset-inline-start:calc(var(--card-gutter) + 26px);inset-block-end:7px;
+  }
+}
+.cp-manager button:active:enabled,.cp-context button:active,.cp-empty button:active,.cp-toast button:active {background:#40403b}

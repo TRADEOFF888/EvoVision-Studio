@@ -1,0 +1,114 @@
+/* Text entry may match :focus-visible after a click. Distinguish navigation from editing. */
+html[data-navigation=pointer] :is(button,input,select,textarea,summary,a[href],[tabindex]):focus,
+html[data-navigation=pointer] :is(.sp-curve-method,.srgb-method,.zoom-control,.sp-curve-mode-wrap):focus-within,
+html[data-navigation=pointer] .sp-switch-row>input:focus+.sp-switch,
+html[data-navigation=pointer] #split:focus>span {
+  outline:none!important; box-shadow:none!important;
+}
+html[data-navigation=pointer] :is(.sp-number,.field input,.field select):focus {border-color:transparent!important}
+html[data-navigation=keyboard] :is(button,input,select,textarea,summary,a[href],[tabindex]):focus-visible {
+  outline:2px solid #8aaba8!important; outline-offset:-2px;
+}
+html[data-navigation=keyboard] :is(.sp-curve-method,.srgb-method):has(select:focus-visible) {outline:2px solid #8aaba8}
+@media (forced-colors:active) {
+  html[data-navigation=keyboard] :is(button,input,select,textarea,summary,a[href],[tabindex]):focus-visible {outline-color:Highlight!important}
+}
+
+/* Only discrete actions compress; moving a slider, a split handle or a curve stays 1:1. */
+:where(.global-bar button,.panel-tabs button,.overview-head button,.sp-reset,.sp-icon-button,
+  .preview-tools button,.dialog-buttons button,.chain button,.gallery-arrows button,.preset-strip button,
+  .actionbar button,.focus-options button,.view-tools button,#focus-bar button,.curve-header-action) {
+  transition:scale 105ms cubic-bezier(.2,.75,.28,1), background-color 105ms ease-out;
+}
+:where(.global-bar button,.panel-tabs button,.overview-head button,.sp-reset,.sp-icon-button,
+  .preview-tools button,.dialog-buttons button,.chain button,.gallery-arrows button,.preset-strip button,
+  .actionbar button,.focus-options button,.view-tools button,#focus-bar button,.curve-header-action):active:enabled {
+  scale:.975; transition-duration:70ms;
+}
+
+@supports selector(details::details-content) and (interpolate-size:allow-keywords) {
+  :where(.sp-editor,.fields-scroll) details {interpolate-size:allow-keywords}
+  :where(.sp-editor,.fields-scroll) details::details-content {
+    block-size:0; overflow:clip;
+    transition:block-size 185ms cubic-bezier(.2,.7,.25,1), content-visibility 185ms allow-discrete;
+  }
+  :where(.sp-editor,.fields-scroll) details[open]::details-content {block-size:auto}
+  :where(.sp-editor,.fields-scroll) details:not([open])::details-content {pointer-events:none}
+  #fields>details[open] {padding-bottom:0}
+  #fields>details>:last-child:not(summary) {margin-bottom:6px}
+}
+@media (prefers-reduced-motion:reduce) {
+  :where(button,summary,.sp-chevron,.curve-card-arrow), :where(.sp-editor,.fields-scroll) details::details-content {
+    transition:none!important; animation:none!important;
+  }
+  :where(button):active:enabled {scale:1!important}
+  :is(.sp-reset,.sp-icon-button,.sp-pick-center):active {transform:none}
+}
+html[data-motion=reduce] *,html[data-motion=reduce] *::after,html[data-motion=reduce] *::before,
+html[data-motion=reduce] details::details-content {animation-duration:0s!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}
+html[data-motion=reduce] button:active {scale:1!important}
+html[data-motion=reduce] .activity-progress::-webkit-progress-value {transition:none}
+html[data-text-size=large] :is(.sp-section-name,.sp-control-name,.sp-label,.sp-reference-name,.sp-curve-mode-wrap select,
+  .srgb-title,.panel-tabs button,.overview-switch button,.settings-nav button,.settings-row,.settings-content button,.settings-content select,
+  .global-bar .header-actions button,.global-bar select,.rack-caption strong,.chain button,.gallery-heading h3,.fields-scroll summary) {font-size:16px}
+html[data-text-size=large] :is(.sp-control label,.sp-control input[type=number],.sp-rgb-group label,.fields-scroll label,.fields-scroll select,
+  .fields-scroll input[type=number],.sp-section .sp-slider-caption,.sp-section label,.settings-row kbd,#samples strong) {font-size:15px}
+html[data-text-size=large] :is(.sp-number,.cp-card-name,.io-setting-row,.io-setting-row select,.io-setting-action,.activity-task-name) {font-size:15px}
+
+/* The preview, split handle and histogram data are never animated. Motion belongs
+   to the control that changed, and does not hold up native focus or input. */
+:root {
+  --motion-out:cubic-bezier(.2,.78,.24,1);
+  --motion-control:120ms;
+  --motion-surface:150ms;
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-motion=reduce]) :where(.panel-tabs button,.client-rail button,.client-bar .enter,
+    .view-switch button,.settings-nav button,.activity-filters button,.overview-switch button,.chain button,
+    .sample-image,.status-light,.rack-product,#app-menu button) {
+    transition:background-color var(--motion-control) var(--motion-out),border-color var(--motion-control) var(--motion-out);
+  }
+  html:not([data-motion=reduce]) :where(.panel-tabs button,.client-rail button,.settings-nav button):active:enabled {
+    scale:1;
+  }
+  html:not([data-motion=reduce]) .curve-card-arrow {transition:rotate var(--motion-control) var(--motion-out)}
+
+  /* These controls appear after a direct action. The toast keeps its centering transform. */
+  @keyframes studio-tool-appear {
+    from {opacity:.45;translate:var(--tool-entry-x,0px) var(--tool-entry-y,2px)}
+    to {opacity:1;translate:0 0}
+  }
+  html:not([data-motion=reduce]) :is(#plugin-tray,#crop-actions,#pick-bar,#focus-bar,#flash,#notice,.activity-detail):not([hidden]) {
+    animation:studio-tool-appear var(--motion-surface) var(--motion-out);
+  }
+  #plugin-tray {--tool-entry-x:-3px;--tool-entry-y:0px}
+  @media (max-width:859px) {
+    html:not([data-motion=reduce]) .workspace.show-inspector #inspector {
+      --tool-entry-x:4px;--tool-entry-y:0px;animation:studio-tool-appear var(--motion-surface) var(--motion-out);
+    }
+  }
+
+  /* Native dialogs and popovers keep their synchronous open/close behaviour.
+     Modern WebView2 can also finish a short visual exit in the top layer. */
+  @supports (transition-behavior:allow-discrete) {
+    html:not([data-motion=reduce]) :is(#dialog,#about,#app-menu) {
+      opacity:0;translate:0 3px;pointer-events:none;
+      transition:opacity 95ms ease-out,translate 95ms var(--motion-out),
+        display 95ms allow-discrete,overlay 95ms allow-discrete;
+    }
+    html:not([data-motion=reduce]) :is(#dialog[open],#about[open],#app-menu:popover-open) {
+      opacity:1;translate:0 0;pointer-events:auto;transition-duration:var(--motion-surface);
+    }
+    html:not([data-motion=reduce]) :is(#dialog,#about)::backdrop {
+      opacity:0;pointer-events:none;
+      transition:opacity 95ms ease-out,display 95ms allow-discrete,overlay 95ms allow-discrete;
+    }
+    html:not([data-motion=reduce]) :is(#dialog,#about)[open]::backdrop {
+      opacity:1;pointer-events:auto;transition-duration:var(--motion-surface);
+    }
+    @starting-style {
+      html:not([data-motion=reduce]) :is(#dialog[open],#about[open],#app-menu:popover-open) {opacity:0;translate:0 3px}
+      html:not([data-motion=reduce]) :is(#dialog,#about)[open]::backdrop {opacity:0}
+    }
+  }
+}

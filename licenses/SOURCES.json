@@ -1,0 +1,51 @@
+{
+  "components": [
+    {
+      "name": "depth-anything/DA3NESTED-GIANT-LARGE-1.1",
+      "author": "Depth Anything 3 authors (ByteDance-Seed / Depth Anything)",
+      "revision": "b2359bdf726fb44ef62acca04d629dcf158053e7",
+      "sha256": "8ebe871a022ed58d2fc8fdfb2ebdb31d57b60fe39611c849095851a7b7c6020c",
+      "license": "CC-BY-NC-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://huggingface.co/depth-anything/DA3NESTED-GIANT-LARGE-1.1/tree/b2359bdf726fb44ef62acca04d629dcf158053e7",
+      "modifications": "Original checkpoint and model config redistributed unchanged. EvoVision uses the depth outputs for lens rendering.",
+      "scope": "Noncommercial use under the linked terms. Commercial use requires separate authorization."
+    },
+    {
+      "name": "DA3METRIC-LARGE",
+      "revision": "4010e39f3634a45bc60553321fb49fb760bd594e",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/depth-anything/DA3METRIC-LARGE/blob/4010e39f3634a45bc60553321fb49fb760bd594e/README.md"
+    },
+    {
+      "name": "Depth Anything 3 source",
+      "license": "Apache-2.0",
+      "source": "https://github.com/ByteDance-Seed/depth-anything-3"
+    },
+    {
+      "name": "Spektrafilm",
+      "version": "0.3.4",
+      "commit": "3bb2c2d2801ff68b92019cf1dbcbb133d60832bc",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/andreavolpato/spektrafilm",
+      "sourceIncluded": true,
+      "modifications": "Public batch converter, grain sampling and RGB/XYZ spectral projection optimizations. Modified source is included."
+    },
+    {
+      "name": "Python, PyTorch, NVIDIA/CUDA runtime, NumPy/SciPy/OpenCV and film dependencies",
+      "license": "Original per-package licenses/notices retained inside unchanged runtime objects",
+      "source": "See archive package metadata and licenses; no dependency binary rewritten"
+    },
+    {
+      "name": "EvoVision operators/adapters",
+      "license": "Project-owned; no blanket open-source licence is assigned by this collector"
+    }
+  ],
+  "excluded": [
+    "account/grant/signing credentials",
+    "user libraries/photos/history",
+    "project QA and caches",
+    "development virtualenvs",
+    "SSH material"
+  ]
+}

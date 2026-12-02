@@ -1,0 +1,42 @@
+/* The working surfaces use the two supplied neutrals. Color is reserved for image data. */
+:root,html[data-theme] {--rc-ground:#000;--rc-card:#121212;--rc-line:#303030;--rc-ink:#edece9;--rc-muted:#a5a49f;--rc-soft:#212121}
+body,.global-bar,#inspector,.workspace {background-color:var(--rc-ground)}
+#overview,#plugin-tray,#board,#view-aperture {background-color:var(--rc-card)}
+#plugin-progress {color:var(--rc-muted);font-size:13px;max-width:min(19vw,280px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#plugin-progress.error {color:#e7b998}
+.rack-product {display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:10px 2px;margin-top:6px;text-align:left}
+.rack-product small,.rack-product strong {display:block}
+.rack-product strong {font-weight:600;letter-spacing:-.035em}
+.rack-product strong {font-size:17px}
+.rack-product small {color:var(--rc-muted);font-size:12px}
+.rack-mark {display:grid;place-items:center;font-weight:650;font-size:21px;letter-spacing:-.08em;width:40px;height:40px;border:1px solid #494943;border-radius:12px;background:#262622;color:#ebe9db}
+#rack-action {margin-left:auto;border:1px solid var(--rc-line);padding:5px 11px;border-radius:7px;color:var(--rc-ink)}
+.rc-field {display:grid;grid-template-columns:minmax(75px,.75fr) minmax(110px,1.4fr);align-items:center;gap:8px;margin:12px 0;font-size:14px;line-height:1.4}
+.rc-field select,.rc-field input {width:100%;min-width:0;border:1px solid #373737;border-radius:7px;background:#202020;color:var(--rc-ink);padding:6px 8px;font:inherit}
+button:focus:not(:focus-visible),select:focus:not(:focus-visible),input:focus:not(:focus-visible) {outline:none!important;box-shadow:none!important}
+:is(button,select,input,summary,[tabindex]):focus-visible {outline:1px solid #c5c4b8!important;outline-offset:2px}
+@media(max-width:860px){#plugin-progress {position:absolute;top:54px;left:29px;max-width:74vw;z-index:4;border-radius:7px;background:#151515dd;padding:4px 8px}}
+.overview-head {background:#181818}
+.sp-section-name,.panel-tabs button {font-size:15px}
+.sp-label,.sp-editor .sp-curve-family select,.overview-switch button {font-size:14px}
+.sp-control-head {min-height:31px}
+.sp-editor .sp-number,.sp-editor input,.sp-editor select,.zoom-control select {font-family:var(--ui-font)!important}
+.rf-workbench .rf-kind,.rf-workbench .rf-readout,.rf-workbench .rf-band-select {font-size:12px!important}
+.preview-tools {background:#191919ed;border-color:#45454587;padding:4px;border-radius:18px;gap:4px}
+.preview-tools button {color:#e2e1dc;border-radius:14px}
+.preview-tools button:not(:disabled):hover,.preview-tools button[aria-pressed=true] {background:#363634;color:#fff}
+.global-bar .primary {background:#e9e8e1;color:#181817}
+.preview-tools {background:transparent;box-shadow:none;border:0;padding:0;gap:7px}
+.preview-tools button {width:35px;min-width:35px;height:35px;padding:0;border-radius:50%;background:#222222ed;border:1px solid #484843}
+.preview-tools button span,.preview-tool-rule {display:none}
+.sp-curve-method:has(select:focus-visible),.srgb-method:has(select:focus-visible){outline:1px solid #c5c4b8}
+@media(min-width:860px){
+  body {grid-template-rows:58px minmax(0,1fr)}
+  .global-bar {height:58px;gap:14px;padding-inline:20px}
+  .global-bar .brand b {font-size:20px}
+  .global-bar .brand .edition {font-size:12px}
+  .global-bar .file-switch,.global-bar .import-btn,.global-bar .primary,.global-bar .zoom-control select {font-size:14px}
+  .global-bar .import-btn,.global-bar .primary {height:36px}
+  #view-aperture {inset:0 clamp(16px,2.8vw,52px)}
+  #inspector {padding:10px 12px 8px}
+}

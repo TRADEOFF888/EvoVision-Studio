@@ -1,0 +1,14 @@
+{
+  "schema": "evovision-studio-offline-1",
+  "legacyApp": "engine/source/work/camera_user_app",
+  "compositor": "engine/source/work/compositor",
+  "mainCandidates": [
+    "runtime/gpu/python.exe",
+    "runtime/main/python.exe"
+  ],
+  "filmPython": "runtime/film/python.exe",
+  "modelFile": "models/da3nested-giant-large-1.1/model.safetensors",
+  "modelId": "depth-anything/DA3NESTED-GIANT-LARGE-1.1",
+  "modelRevision": "b2359bdf726fb44ef62acca04d629dcf158053e7",
+  "modelSha256": "8ebe871a022ed58d2fc8fdfb2ebdb31d57b60fe39611c849095851a7b7c6020c"
+}

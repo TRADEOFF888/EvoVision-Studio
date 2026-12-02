@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Re-Click · EvoVision Studio</title>
+  <link rel="stylesheet" href="reclick-window.css">
+  <link rel="stylesheet" href="interaction.css">
+  <script src="app-preferences.js"></script>
+  <script defer src="interaction.js"></script>
+  <script defer src="font.js"></script>
+  <script defer src="reclick-window.js"></script>
+</head>
+<body>
+  <main class="workspace">
+    <section class="viewer" aria-label="照片预览">
+      <div class="image-mat" id="mat">
+        <div id="photo-surface">
+          <img id="preview" alt="" hidden draggable="false">
+          <img id="before-image" alt="原片" hidden draggable="false">
+          <div id="compare-tags" hidden aria-hidden="true"><span>原片</span><span>当前</span></div>
+          <button id="split" role="slider" aria-label="原片对比分界" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden><span aria-hidden="true">‹ ›</span></button>
+          <div id="focus-plane" tabindex="0" role="group" hidden></div>
+          <span id="crosshair" hidden></span><span id="focus-rectangle" hidden></span>
+        </div>
+        <div id="image-notice" class="mat-notice" role="status">正在打开照片…</div>
+        <div id="lens-progress-deck" aria-hidden="true" hidden></div>
+        <div id="lens-progress" hidden>
+          <div class="lens-progress-title" aria-hidden="true"><span></span><b id="lens-progress-label"></b></div>
+          <div id="lens-restart-note" role="status" hidden></div>
+        </div>
+        <div class="view-tools">
+          <button id="compare" aria-pressed="false" aria-label="对比原图" title="对比原图" disabled><i data-icon="compare"></i></button>
+          <button id="region-tool" aria-pressed="false" aria-label="框选对焦" title="框选对焦" hidden><i data-icon="region"></i></button>
+        </div>
+        <div id="focus-bar" hidden><span id="focus-prompt" role="status"></span><button id="confirm-focus" class="primary" hidden>确认焦点</button><button id="cancel-focus" class="secondary">取消</button></div>
+      </div>
+      <section class="gallery" aria-labelledby="gallery-label">
+        <div class="gallery-heading"><h3 id="gallery-label">镜头</h3><span id="gallery-position"></span>
+          <div class="gallery-arrows"><button id="prev" aria-label="向前浏览样片"><i data-icon="left"></i></button><button id="next" aria-label="向后浏览样片"><i data-icon="right"></i></button></div>
+        </div>
+        <div id="samples" role="group" aria-labelledby="gallery-label"></div>
+      </section>
+      <section class="preset-strip" id="lens-advice" aria-labelledby="advice-label" hidden>
+        <h3 id="advice-label">照片建议</h3>
+        <span data-advice-values role="status"></span>
+        <button class="preset" data-adopt-advice aria-label="采用建议焦距和光圈" disabled>采用建议</button>
+        <button class="preset" data-retry-advice hidden>重试</button>
+      </section>
+      <section class="preset-strip" id="film-presets" aria-labelledby="preset-label" hidden>
+        <h3 id="preset-label">预设</h3><div id="presets" role="group" aria-labelledby="preset-label"></div>
+      </section>
+      <div id="photo-credit" hidden></div>
+    </section>
+    <aside class="parameters" aria-label="Re-Click 成像参数">
+      <header class="identity"><i data-icon="iris"></i><h1>Re-Click</h1></header>
+      <div class="chain" role="group" aria-label="成像阶段">
+        <div class="step" role="group" aria-label="镜头层">
+          <button data-stage="lens" aria-pressed="true" disabled><i data-icon="lens"></i>镜头</button>
+          <button data-eye="lens" aria-label="镜头预览可见" aria-pressed="true" disabled><i data-icon="eye"></i></button>
+          <button data-enable="lens" role="switch" aria-label="启用镜头层" aria-checked="false" disabled><span>启用</span><span class="switch-track" aria-hidden="true"></span></button>
+        </div>
+        <i class="chain-arrow" data-icon="right"></i>
+        <div class="step" role="group" aria-label="胶片层">
+          <button data-stage="film" aria-pressed="false" disabled><i data-icon="film"></i>胶片</button>
+          <button data-eye="film" aria-label="胶片预览可见" aria-pressed="true" disabled><i data-icon="eye"></i></button>
+          <button data-enable="film" role="switch" aria-label="启用胶片层" aria-checked="false" disabled><span>启用</span><span class="switch-track" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div class="fields-scroll" id="fields-scroll">
+        <div class="section-lead"><h2 id="settings-title">镜头参数</h2></div>
+        <div id="fields"></div>
+      </div>
+      <footer class="actionbar">
+        <div id="apply-size" hidden><span>应用尺寸</span><span id="apply-dimensions"></span></div>
+        <div class="status-block"><span class="status-light"></span><span id="status" role="status" aria-live="polite"></span><button class="quiet" data-retry hidden><i data-icon="reset"></i>重试</button></div>
+        <button data-apply class="primary" title="将已启用的层应用到当前照片" disabled>应用到当前照片<i data-icon="apply"></i></button>
+      </footer>
+    </aside>
+  </main>
+  <dialog id="lens-switch-dialog" aria-labelledby="lens-switch-title" aria-describedby="lens-switch-description">
+    <h2 id="lens-switch-title"></h2>
+    <p id="lens-switch-description" role="status"></p>
+    <div class="lens-switch-actions">
+      <button id="keep-lens" class="secondary" type="button" autofocus>继续计算</button>
+      <button id="confirm-lens-switch" class="primary" type="button">确认切换</button>
+    </div>
+  </dialog>
+</body>
+</html>

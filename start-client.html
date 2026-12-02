@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>首页 · EvoVision Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/reclick.css">
+  <link rel="stylesheet" href="/start-client.css">
+  <link rel="stylesheet" href="/interaction.css">
+  <script src="/app-preferences.js"></script>
+  <script defer src="/interaction.js"></script>
+  <script defer src="/font.js"></script>
+  <script defer src="/studio-home.js"></script>
+  <script defer src="/start-client.js"></script>
+</head>
+<body id="client">
+  <header class="client-bar">
+    <div class="brand" aria-label="EvoVision Studio">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><circle cx="16" cy="16" r="13.1"/><path id="blade" d="M23.4 5.2 16 9.5l5.63 3.25"/><use href="#blade" transform="rotate(60 16 16)"/><use href="#blade" transform="rotate(120 16 16)"/><use href="#blade" transform="rotate(180 16 16)"/><use href="#blade" transform="rotate(240 16 16)"/><use href="#blade" transform="rotate(300 16 16)"/></svg></span><b>EvoVision</b><span class="edition">Studio</span>
+    </div>
+    <button class="enter" data-open="new"><i data-icon="workspace"></i>新建工程</button>
+  </header>
+  <div class="client-shell">
+    <aside class="client-rail">
+      <nav aria-label="客户端导航">
+        <button data-page="home" aria-current="page"><i data-icon="clock"></i>最近编辑</button>
+        <button data-page="projects"><i data-icon="folder"></i>全部工程</button>
+        <hr>
+        <button data-page="tasks"><i data-icon="activity"></i>任务与导出</button>
+        <button data-page="plugins"><i data-icon="plugins"></i>插件</button>
+      </nav>
+      <div class="rail-end">
+        <button data-page="learn"><i data-icon="keyboard"></i>快捷键</button>
+        <button data-dialog="about"><i data-icon="info"></i>关于</button>
+      </div>
+    </aside>
+    <main id="main-pane">
+      <section id="library" class="client-page" aria-labelledby="library-title">
+        <div class="page-head"><h1 id="library-title" tabindex="-1">最近编辑</h1>
+          <div class="library-tools">
+            <label class="search-field"><i data-icon="search"></i><input id="project-search" type="search" placeholder="搜索工程" aria-label="搜索工程"></label>
+            <div class="view-switch" role="group" aria-label="工程视图">
+              <button data-layout="grid" aria-label="缩略图视图" title="缩略图视图" aria-pressed="true"><i data-icon="grid"></i></button>
+              <button data-layout="list" aria-label="列表视图" title="列表视图" aria-pressed="false"><i data-icon="list"></i></button>
+            </div>
+          </div>
+        </div>
+        <div id="project-list" aria-label="工程"></div>
+      </section>
+      <section id="tasks" class="client-page" hidden><div class="page-head"><h1 tabindex="-1">任务与导出</h1></div><div id="activity-list"></div></section>
+      <section id="plugins" class="client-page" hidden><div class="page-head"><h1 tabindex="-1">插件</h1></div>
+        <div class="plugin-record"><span class="rack-mark" aria-hidden="true">R</span><h2>ReClick</h2><span id="catalog-info"></span></div>
+      </section>
+      <section id="learn" class="client-page" hidden><div class="page-head"><h1 tabindex="-1">快捷键</h1></div>
+        <dl class="keys"><div><dt>撤销</dt><dd><kbd>Ctrl</kbd> + <kbd>Z</kbd></dd></div><div><dt>重做</dt><dd><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd></dd></div><div><dt>原片对比</dt><dd><kbd>C</kbd></dd></div><div><dt>返回客户端首页</dt><dd><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Home</kbd></dd></div></dl>
+      </section>
+    </main>
+  </div>
+  <dialog id="about" aria-labelledby="about-title"><div class="dialog-head"><h2 id="about-title">关于 EvoVision Studio</h2><button class="small-button" id="close-dialog" aria-label="关闭"><i data-icon="close"></i></button></div>
+    <dl class="about-list"><div><dt>客户端</dt><dd id="client-version">—</dd></div><div><dt>编辑器</dt><dd id="studio-version">—</dd></div></dl>
+    <details class="credits"><summary>摄影与许可</summary><p>Canal and colourful houses in Burano · Jorge Franganillo</p><small>CC BY 2.0 · 预览图经过缩放和裁切</small><small>https://commons.wikimedia.org/wiki/File:Canal_and_colourful_houses_in_Burano_(50416720362).jpg</small><small>https://creativecommons.org/licenses/by/2.0/</small></details>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>

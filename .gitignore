@@ -3,8 +3,22 @@
 EvoVision-Studio-*-Full-Offline.zip
 /payload/
 /EvoVisionWorkspace-Setup.exe
+/.evovision-install
+/desktop-runtime/
+/runtime/main/
+/runtime/gpu/
+/runtime/film/Lib/
+/runtime/film/DLLs/
+/runtime/film/tcl/
+/runtime/film/Scripts/
+/runtime/film/BUILD
+/runtime/film/_component.json
+*.exe
+*.dll
+*.pyd
 
 # 本地模型权重
+/models/
 *.safetensors
 *.onnx
 *.pth
@@ -13,10 +27,20 @@ EvoVision-Studio-*-Full-Offline.zip
 *.gguf
 
 # 本地配置与缓存
+/backend/local-dependencies.json
+/.local-data/
+/data/
+/exports/
+/logs/
+/cache/
 .env
 .env.*
 !.env.example
 .venv/
 __pycache__/
+*.py[cod]
+*.nbc
+*.nbi
+.pytest_cache/
 node_modules/
 Thumbs.db
