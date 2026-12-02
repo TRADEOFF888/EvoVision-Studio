@@ -1,0 +1,22 @@
+# 离线安装包及其内嵌载荷
+/安装包/
+EvoVision-Studio-*-Full-Offline.zip
+/payload/
+/EvoVisionWorkspace-Setup.exe
+
+# 本地模型权重
+*.safetensors
+*.onnx
+*.pth
+*.pt
+*.ckpt
+*.gguf
+
+# 本地配置与缓存
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+node_modules/
+Thumbs.db
